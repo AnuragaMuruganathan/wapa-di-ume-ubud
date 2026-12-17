@@ -1,0 +1,2 @@
+/** Runs before the first paint: the intro plays on a normal visit, never on a deep link, Back, a reload further down the page, or reduced motion. */
+export const introBoot = `(function(){try{addEventListener("pagehide",function(){sessionStorage.setItem("y",scrollY)});var n=performance.getEntriesByType("navigation")[0];if(location.hash||(n&&n.type==="back_forward")||(n&&n.type==="reload"&&sessionStorage.getItem("y")>80)||matchMedia("(prefers-reduced-motion: reduce)").matches)return;document.documentElement.dataset.intro="on"}catch(e){}})()`;
